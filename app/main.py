@@ -5,6 +5,8 @@ from typing import List
 from fastapi import Body, FastAPI, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
+from sqlalchemy import create_engine
+import os
 
 from app.auth.dependencies import get_current_active_user
 from app.models.calculation import Calculation
@@ -20,6 +22,14 @@ async def lifespan(app: FastAPI):
     print("Creating tables...")
     Base.metadata.create_all(bind=engine)
     print("Tables created successfully!")
+
+    #create tables for test database if TEST_DATABASE_URL is set for pytest
+    test_db_url = os.getenv("TEST_DATABASE_URL")
+    print("Creating tables for TEST DATABASE...")
+    test_engine = create_engine(test_db_url)
+    Base.metadata.create_all(bind=test_engine)
+    print("Test DB tables created successfully!")
+    
     yield
 
 app = FastAPI(
