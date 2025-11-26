@@ -32,7 +32,7 @@ logger = logging.getLogger(__name__)
 fake = Faker()
 Faker.seed(12345)
 
-test_engine = get_engine(database_url=settings.DATABASE_URL)
+test_engine = get_engine(database_url=settings.TEST_DATABASE_URL)
 TestingSessionLocal = get_sessionmaker(engine=test_engine)
 
 # ======================================================================================
@@ -177,11 +177,11 @@ def fastapi_server():
     base_port = 8000
     server_url = f'http://127.0.0.1:{base_port}/'
 
-    # Check if port is free; if not, pick an available port
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
-        if s.connect_ex(('127.0.0.1', base_port)) == 0:
-            base_port = find_available_port()
-            server_url = f'http://127.0.0.1:{base_port}/'
+    # # Check if port is free; if not, pick an available port
+    #  with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+    #      if s.connect_ex(('127.0.0.1', base_port)) == 0:
+    #          base_port = find_available_port()
+    #          server_url = f'http://127.0.0.1:{base_port}/'
 
     logger.info(f"Starting FastAPI server on port {base_port}...")
 
